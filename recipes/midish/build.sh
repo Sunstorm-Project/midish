@@ -1,8 +1,8 @@
 #!/bin/bash
 PKG_CODE="SSTmdish"
 VERSION="1.4.1"
-URL="http://www.midish.org/midish-1.4.1.tar.gz"
-SHA256=""
+URL="https://www.midish.org/midish-1.4.1.tar.gz"
+SHA256="7f96a9059497ccbd7b53df27b8a4989601b5e5e64863e5905571ac896d951aa7"
 
 build_midish() {
     banner "Building: midish ${VERSION}"
@@ -10,6 +10,7 @@ build_midish() {
     rm -rf "$dest" "${WORK}/midish-${VERSION}"
 
     download "${URL}" "${SOURCES}/midish-${VERSION}.tar.gz"
+    verify_sha256 "${SOURCES}/midish-${VERSION}.tar.gz" "${SHA256}"
     cd "$WORK" && tar xf "${SOURCES}/midish-${VERSION}.tar.gz"
     cd "${WORK}/midish-${VERSION}"
 
